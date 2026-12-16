@@ -1,0 +1,1 @@
+{"name":"omr-principal-web","private":true,"version":"0.1.0","type":"module","scripts":{"dev":"vite --host localhost","build":"tsc --noEmit && vite build","preview":"vite preview"},"dependencies":{"@supabase/supabase-js":"^2.90.0"},"devDependencies":{"typescript":"^5.9.0","vite":"^7.3.0"}}
