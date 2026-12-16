@@ -9,7 +9,6 @@ backend & frontend support local PDF processing, review, and approved imports in
 ## Development
 
 ```bash
-cd frontend
 npm ci
 npm run dev
 # Production verification:
@@ -52,7 +51,9 @@ The import RPC checks staff authorization, quiz membership, supported options, r
 
 ## GitHub Pages
 
-Enable repository Pages with **GitHub Actions**, then manually run **OMR web app Pages** (`.github/workflows/omr-pages.yml`). It builds `frontend/dist` with a relative asset base so repository subpaths work. No Supabase keys are embedded in the build. Deployment replaces the repository's current Pages artifact, so coordinate if Pages already hosts another app. The workflow is manual and has not been run by this change.
+In [repository Settings → Pages](https://github.com/Pragament/web_omr/settings/pages), set **Source** to **GitHub Actions**. The **OMR web app Pages** workflow (`.github/workflows/omr-pages.yml`) deploys on pushes to `main` and can also be run manually from the Actions tab. It installs dependencies and builds from the repository root, then publishes `dist` with a relative asset base so repository subpaths work. No Supabase keys are embedded in the build.
+
+After a successful deployment, the app is available at https://pragament.github.io/web_omr/.
 
 The browser may request local-network access when the HTTPS Pages app connects to loopback. See the API README for CORS and HTTPS alternatives. Running a public website does not start Python automatically.
 
