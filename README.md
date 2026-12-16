@@ -2,9 +2,9 @@
 
 TypeScript + Vite static app, suitable for GitHub Pages. Python runs locally on the principal's computer; GitHub Pages serves only the frontend.
 
-## New API and web application
+## API and web application
 
-The separate [headless Python API](backend_api/README.md) and [TypeScript principal web app](frontend/README.md) support local PDF processing, review, and approved imports into the existing Supabase quiz submission tables. Browser settings stay local. See the frontend guide for the one-time database migration, principal provisioning, and GitHub Pages deployment.
+backend & frontend support local PDF processing, review, and approved imports into the existing Supabase quiz submission tables. Browser settings stay local. See the frontend guide for the one-time database migration, principal provisioning, and GitHub Pages deployment.
 
 ## Development
 
