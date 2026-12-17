@@ -1,1 +1,9 @@
 :root{font-family:system-ui,sans-serif;color:#172c3c;background:#f1f5f7}body{margin:0}main{max-width:1180px;margin:auto;padding:32px}h1{letter-spacing:-1px}section{background:white;border:1px solid #dce3e8;border-radius:12px;padding:24px;margin:20px 0}label{display:inline-flex;flex-direction:column;gap:6px;margin:8px 12px 8px 0;font-size:14px}input,select,button{font:inherit;padding:10px;border:1px solid #b9c7d0;border-radius:6px}input{max-width:100%}button{cursor:pointer;background:#125f68;color:white;margin:8px 8px 8px 0}button:disabled{opacity:.45;cursor:default}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px;text-align:left;border-bottom:1px solid #dce3e8}td input{width:85px}#message{white-space:pre-wrap;padding:14px;background:#e2edf1;border-radius:8px}img{max-width:100%;max-height:700px}small{display:block;color:#536b7c}.scroll{overflow:auto}.hidden{display:none}textarea{width:100%;min-height:110px}a{color:#125f68}
+
+fieldset { border: 1px solid #cbd5e1; border-radius: .5rem; margin: .7rem 0; }
+fieldset label { display: inline-flex; align-items: center; gap: .25rem; }
+fieldset select { margin-right: .5rem; }
+.scoring { display: flex; flex-wrap: wrap; gap: .75rem; }
+.scoring input { width: 5.5rem; }
+#results .scroll, #printed-questions { max-height: 30rem; }
+#sheet-detail input[data-answer] { width: 5rem; }

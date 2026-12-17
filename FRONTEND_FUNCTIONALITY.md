@@ -1,71 +1,35 @@
-# Minimal Frontend Functionality
+# OMR web app
 
-## Purpose and status
+The OMR app reads paper quizzes using a local scanner API and saves reviewed
+results into the school's LevelUp project. The teacher signs in with the same
+Supabase Auth account used in LevelUp.
 
-Provide a local desktop interface for preparing an OMR batch, running the backend, reviewing results, and exporting CSV files without requiring terminal commands.
+## Teacher flow
 
-Use the existing Tkinter application in `index.py` as the starting point. This document defines the minimal target scope; the current application also contains additional features. The processing contract is defined in [Backend Functionality](BACKEND_FUNCTIONALITY.md).
+1. Connect the school with its PIN. Then sign in and configure the local scanner.
+2. Select an owned, fixed MCQ quiz. Assign it to a class section from the Ledger
+   roster and select that assignment for the batch.
+3. Pick a scanner template and save the question order and answer key for each
+   booklet. For reordered options, enter the order in which the original options
+   were printed. For example, `BACD` means printed option A represents the
+   original option B.
+4. Set how multi-answer questions are marked. The defaults are +3 for correct,
+   −1 for wrong and 0 for skipped. For an optional section attempt limit, the
+   first marked questions in printed order count and extras are flagged.
+5. Print the question paper and use the official blank sheet for that scanner
+   template. The app can open a bundled blank sheet when provided by the API,
+   or a blank PDF you open locally.
+6. Scan a PDF, JPEG or PNG. Select the answer-key page if the batch includes
+   one. Review the assigned roster matches, booklet and marks. Review each
+   included sheet. Then save the batch to LevelUp.
 
-## Main screen
+The app flags missing, out-of-section, short or duplicate roll numbers, an
+unrecognized booklet code, sparse pages, and identifier or single-answer mark
+conflicts. It compares roll numbers without leading zeroes. The selected
+assignment supplies the academic year, class and section.
 
-| Area | Minimum functionality |
-| --- | --- |
-| Test list | Create and select a test with a name, date, and template. |
-| Input selection | Choose a folder of sheet images or a scanned PDF. |
-| Output selection | Choose where the selected test's results will be stored. |
-| Actions | Prepare input, run processing, review results, and export CSV. |
-| Run status | Show preparation, running, completion, and failure states with a readable log. |
-| Results | Show source filename, identifiers, question responses, scores when available, and review status. |
-
-## User workflow
-
-1. **Create or select a test.** Save its name, date, and selected template locally. Keep each test's input and output directories separate.
-2. **Choose input.** Select a readable image folder or PDF. For a PDF, show the page count and convert pages to images in the test's working directory while preserving the original PDF.
-3. **Choose a template and scoring setup.** List folders containing `template.json`. Copy the selected template and referenced assets into the working directory. Use its answer key when available; allow response extraction without scoring. Do not silently treat the first page as an answer key.
-4. **Run processing.** Validate required selections, invoke the backend with the selected input and output directories, and show its status and logs.
-5. **Review results.** Load the completed run's response CSV, display a summary, and highlight sheets requiring review. Allow selection of a row to view its source or annotated sheet alongside detected responses.
-6. **Export.** Save the selected run's response CSV to a user-chosen location. Preserve identifier formatting and export only student response records, excluding answer-key rows and helper reports.
-
-## Interaction requirements
-
-- Disable Run until input, template, and output selections are valid.
-- Keep the interface responsive during PDF conversion and OMR processing by performing long operations outside the UI thread.
-- Prevent concurrent runs for the same test and disable conflicting actions while processing.
-- Show a busy indicator; show numerical progress only when the backend supplies reliable counts.
-- Distinguish a successful run, a completed run with review items, and a fatal failure.
-- Display actionable messages for missing templates, invalid keys, unreadable PDFs, inaccessible output folders, and backend failures.
-- Clear or label previous results when a new run begins so stale results cannot appear to belong to the new run.
-- Preserve the previous completed run if a later run fails.
-- Allow opening the output folder after completion and exporting again without reprocessing.
-
-## Integration and local data
-
-Launch the desktop application with:
-
-```bash
-python3 index.py
-```
-
-The equivalent backend operation is:
-
-```bash
-python3 main.py --inputDir ./inputs/exam1 --outputDir ./outputs/exam1
-```
-
-When invoking a subprocess, pass arguments as a list so paths containing spaces work correctly. Capture stdout, stderr, and the exit status; use the current run's output paths to locate results. Tkinter widget updates must occur on the UI thread.
-
-Store test metadata locally using the existing SQLite database and folder preferences using the existing application configuration. Keep generated sheet images and results in the selected test's working directories.
-
-## Scope
-
-The minimal frontend includes local test selection, image/PDF preparation, template selection, batch execution, result review, and CSV export. Existing PIN login, Firestore synchronization, parent notifications, bubble-darkening tools, advanced analytics, and installer packaging are additional features outside this minimal scope.
-
-## Acceptance criteria
-
-- A user can complete the workflow without entering a terminal command.
-- Both an image folder and a multipage PDF can be prepared for processing.
-- The interface stays responsive during preparation and grading.
-- Results displayed and exported belong to the selected test and completed run.
-- Blank responses, multiple marks, and failed sheets are visible for review.
-- Paths containing spaces work, and roll numbers retain leading zeros.
-- A failed run displays a useful error and allows the user to correct the input and retry.
+The scanner keeps image data on its own machine. The browser posts only
+reviewed roll numbers, booklet codes and marked answers to LevelUp's
+`import_omr_batch_v2` function. The database verifies the quiz owner, roster,
+layout and grade. Replaying an identical batch returns its receipt. Existing
+online or paper submissions for that quiz remain authoritative.
